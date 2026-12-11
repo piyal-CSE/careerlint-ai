@@ -1,0 +1,5 @@
+# Account workflow patch
+
+Run start-windows.bat and visit http://127.0.0.1:8000/#account. Use an email and password of 10–128 characters. Create account. In local mode without SMTP, the code is printed in the server terminal, not emailed. Copy the code into the verification field, click Verify email, then enter your password and sign in. Use Resend code for existing unverified accounts or expired codes. Codes expire after 15 minutes. No verification bypass is added. Public mode still requires Redis, Turnstile and SMTP configuration. Back up and copy careerlint-private.sqlite3 from your old folder while both servers are stopped if you want to retain accounts; do not overwrite a newer database. Browser drafts remain tied to the same origin. Hard refresh with Ctrl+F5 if needed.
+
+Tests: 20 passed, 1 optional Redis test skipped. JavaScript syntax checks passed. Chromium browser test was blocked by environment navigation policy; it is included as an optional manual regression test. Real SMTP and Turnstile were not verified. Exact cause on user's machine is unknown without its error message.

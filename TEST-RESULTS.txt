@@ -1,0 +1,7 @@
+CareerLint v0.4.0 release validation
+Python 3.13.5: pytest -q — 27 passed, 1 skipped (live Redis requires TEST_REDIS_URL).
+Node 22: syntax checks for app.js, advanced.js, security.js — passed.
+All 12 PDF/DOCX template round-trip tests included in regression suite.
+Chromium account and focus regression scripts attempted; environment returned ERR_BLOCKED_BY_ADMINISTRATOR on localhost navigation. No visual verification or browser screenshots claimed.
+AI provider responses in automated tests are mocked. Live Groq, Ollama, SMTP, Turnstile and embeddings are not tested here.
+Docker executable unavailable; Docker/Compose and GitHub Actions are supplied, not executed here.

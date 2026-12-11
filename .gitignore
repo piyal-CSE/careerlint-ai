@@ -1,0 +1,33 @@
+# Credentials and private runtime data
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+models/
+user_data/
+uploads/
+exports/
+data/
+# Python and tooling
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+# Editors, OS and build output
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.zip

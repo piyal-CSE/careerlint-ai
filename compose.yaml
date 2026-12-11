@@ -1,0 +1,11 @@
+services:
+  careerlint:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      CAREERLINT_MODE: demo
+    volumes:
+      - careerlint-data:/data
+volumes:
+  careerlint-data:
