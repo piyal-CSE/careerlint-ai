@@ -9,3 +9,6 @@ Accounts use scrypt hashing, hashed expiring session tokens, HTTP-only cookies a
 Before public deployment: add password recovery and deletion, isolated document parsing and upload controls, security and accessibility review, trusted proxy configuration, TLS, backups, observability and abuse response. Validate real email, Redis, CAPTCHA and AI providers. Use provider-side spending limits where possible.
 
 For a vulnerability, contact the repository maintainer privately rather than publishing credentials, exploit details or user documents in a public issue. Report affected version, reproduction steps and impact.
+
+### Hosted portfolio mode
+Use `CAREERLINT_MODE=hosted` and a single worker behind HTTPS. The public demo blocks authentication, admin and all AI endpoints. Its per-process limits are not distributed and are not a substitute for upstream abuse protection or sandboxed document processing. Do not configure private credentials on this instance.

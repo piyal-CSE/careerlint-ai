@@ -95,3 +95,11 @@ Read [SECURITY.md](SECURITY.md) before hosting. Production configuration is reta
 ## License
 
 MIT — see [LICENSE](LICENSE). Third-party libraries and optional model weights have their own licenses and terms; they are not relicensed by this project.
+
+## Public portfolio demo (v0.1.1)
+
+The new `hosted` mode is intended for a single-worker, free Render instance. It exposes core resume tools without accounts, shared AI, personal API keys, Ollama, or SMTP. Local demo/development and production modes retain their previous behavior. Do not use the local modes for internet-facing deployment.
+
+On Render, connect this repository (main), select Python and Free, build with `pip install -r requirements.txt`, and start with `python -m uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1`. Set `CAREERLINT_MODE=hosted`, `CAREERLINT_ALLOW_OLLAMA=0`; set `CAREERLINT_ORIGIN` to the exact HTTPS service origin (no path) or let the service use `RENDER_EXTERNAL_URL`. Leave `CAREERLINT_PUBLIC` unset, and do not configure AI keys or account secrets. Use `/healthz` for health checks. `render.yaml` is an optional blueprint for a new service, not necessary when using the dashboard.
+
+The hosted guard accepts only approved core write endpoints, enforces exact host/origin checks, caps JSON at 256 KB and multipart uploads at 8.1 MB (including overhead), limits uploads to 15 seconds, and limits writes to 15/minute per observed IP, 60/minute globally and two concurrent requests per process. Limits are in memory and reset when the process restarts. Proxy IP behavior may cause visitors to share an IP bucket. This is a constrained portfolio demo, not a hardened multi-tenant service. Malicious document processing, distributed denial of service and all browser behaviors have not been comprehensively tested. Avoid uploading sensitive CVs to a public demo; server-side parsing and export temporarily process document contents.

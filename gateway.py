@@ -11,10 +11,10 @@ def mode():
  # Legacy PUBLIC=1 always wins: an older public deployment must never silently become local.
  if env('PUBLIC')=='1': return 'production'
  value=env('MODE','demo').strip().lower()
- if value not in ('demo','development','production'): raise RuntimeError('Invalid CAREERLINT_MODE; choose demo, development or production.')
+ if value not in ('demo','development','production','hosted'): raise RuntimeError('Invalid CAREERLINT_MODE; choose demo, development, hosted or production.')
  return value
 def public(): return mode()=='production'
-def shared_available(): return mode()!='demo' and bool(env('AI_KEY') or (env('AI_URL').startswith('http://127.0.0.1:') and not public()))
+def shared_available(): return mode() not in ('demo','hosted') and bool(env('AI_KEY') or (env('AI_URL').startswith('http://127.0.0.1:') and not public()))
 def digest(s): return hashlib.sha256(s.encode()).hexdigest()
 @contextmanager
 def db():
@@ -125,6 +125,7 @@ def logout(r:Request,response:Response):
  response.delete_cookie('cl_session'); return {'ok':True}
 @router.get('/account')
 def account(r:Request):
+ if mode()=='hosted': return {'mode':'hosted','public':True,'sitekey':'','local_verification':False,'shared_available':False,'local_available':False,'auth_available':False,'byok_available':False}
  u=user(r,False); _,d,mo=windows(); data={'mode':mode(),'public':public(),'sitekey':env('TURNSTILE_SITEKEY'),'local_verification':not public() and not env('SMTP_HOST'),'shared_available':shared_available(),'local_available':not public() and env('ALLOW_OLLAMA','1')=='1'}
  if u: data.update(email=u['email'],verified=bool(u['verified']),admin=bool(u['verified'] and u['email']==env('ADMIN_EMAIL').lower()),daily=max(0,5-counter(f'cl:u:{u["id"]}:d:{d}')),monthly=max(0,50-counter(f'cl:u:{u["id"]}:mo:{mo}')))
  return data

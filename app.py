@@ -14,13 +14,14 @@ from reportlab.lib import colors
 from xml.sax.saxutils import escape
 from upgrade import TEMPLATES, semantic
 from importer import pdf_text, docx_text, is_heading
-from gateway import router, public, env
+from gateway import router, public, env, mode
+from hosted import HostedGuard, hosted_origin
 from embeddings import relevance
 from fastapi import Request
 from fastapi.responses import JSONResponse
 from urllib.parse import urlsplit
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-app=FastAPI(title='CareerLint AI',version='0.4.0',description='Local-first resume editing, estimated job alignment, document export and optional AI. Scores are heuristic, not employer ATS rankings.')
+app=FastAPI(title='CareerLint AI',version='0.1.1',description='Local-first resume editing, estimated job alignment, document export and optional AI. Scores are heuristic, not employer ATS rankings.')
 class Input(BaseModel):
     resume: str
     job: str=''
@@ -50,7 +51,7 @@ def analyse(r,j):
 @app.post('/api/analyse')
 def run_analysis(p:Input):
     if len(p.resume)+len(p.job)>100000: raise HTTPException(413,"Text too long.")
-    d=analyse(p.resume,p.job); d["embedding_similarity"]=relevance(p.resume,p.job); return d
+    d=analyse(p.resume,p.job); d["embedding_similarity"]=None if mode()=='hosted' else relevance(p.resume,p.job); return d
 @app.post('/api/parse')
 async def parse(file:UploadFile):
     data=await file.read(8_000_001)
@@ -71,11 +72,13 @@ async def parse(file:UploadFile):
         else: raise HTTPException(400,'Use PDF, DOCX or TXT.')
     except HTTPException: raise
     except Exception: raise HTTPException(400,'Could not read this document. Check file type or encryption.')
+    if mode()=='hosted' and len(text)>100000: raise HTTPException(413,'Extracted text exceeds demo limit.')
     if not text.strip(): warnings.append('No readable text found.')
     return dict(text=text,warnings=warnings)
 @app.post('/api/export/{fmt}')
 def export(fmt:str,p:Input):
     if not p.resume.strip(): raise HTTPException(400,'Resume is empty.')
+    if mode()=='hosted' and (len(p.resume)>30000 or len(p.resume.splitlines())>500): raise HTTPException(413,'Resume exceeds hosted export limit.')
     if len(p.resume)>100000: raise HTTPException(400,'Resume too long.')
     b=BytesIO(); accent,dfont,pfont,size,margin,center=TEMPLATES.get(p.template,TEMPLATES['classic']); lines=p.resume.strip().splitlines()
     if fmt=='docx':
@@ -105,11 +108,11 @@ def github(p:Repo):
 app.include_router(router)
 @app.middleware('http')
 async def security(request:Request, call_next):
-    if not public() and request.url.hostname not in ('127.0.0.1','localhost','::1','testserver'):
+    if not public() and mode()!='hosted' and request.url.hostname not in ('127.0.0.1','localhost','::1','testserver'):
         return JSONResponse({'detail':'Local mode accepts loopback hosts only.'},403)
     if request.method in ('POST','PUT','DELETE','PATCH'):
         origin=request.headers.get('origin')
-        expected=env('ORIGIN') if public() else str(request.base_url).rstrip('/')
+        expected=hosted_origin() if mode()=='hosted' else env('ORIGIN') if public() else str(request.base_url).rstrip('/')
         if (public() and not expected) or (origin and origin!=expected) or request.headers.get('sec-fetch-site')=='cross-site':
             return JSONResponse({'detail':'Cross-origin request denied.'},403)
         if int(request.headers.get('content-length','0') or '0')>9_000_000:
@@ -122,4 +125,7 @@ async def security(request:Request, call_next):
     return response
 @app.get('/api/templates')
 def template_list(): return list(TEMPLATES)
+@app.get('/healthz',include_in_schema=False)
+def health(): return {'status':'ok'}
+app.add_middleware(HostedGuard)
 app.mount('/',StaticFiles(directory=Path(__file__).parent/'static',html=True),name='static')

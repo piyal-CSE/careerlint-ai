@@ -26,3 +26,9 @@ Twelve templates, structured editor, application tracking, versioning and analyt
 
 ## 0.1.0
 Initial local-first resume editor, ATS analysis and export.
+
+## v0.1.1 (public release numbering)
+- Add restricted hosted portfolio mode and Render configuration.
+- Disable accounts, admin and all generative AI in hosted mode, independently of configured keys.
+- Add bounded request buffering, fixed-window limits and concurrency protection.
+- Preserve local modes and 12 resume templates.

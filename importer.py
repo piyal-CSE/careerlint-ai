@@ -51,7 +51,7 @@ def pdf_text(doc):
     pages=[]; warnings=[]
     for page in doc:
         blocks=[]
-        for b in page.get_text('dict')['blocks']:
+        for b in page.get_text('dict',flags=0)['blocks']:
             if b['type']!=0: continue
             lines=[]
             for l in b['lines']:
