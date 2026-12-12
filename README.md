@@ -7,12 +7,10 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Version](https://img.shields.io/badge/Version-v0.1.1-blue)
-**A local-first, ATS-aware resume studio and job application workspace.**
-
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)
-![FastAPI](https://img.shields.io/badge/FastAPI-backend-009688)
 ![Release](https://img.shields.io/badge/release-v0.4.0-254d39)
 ![License](https://img.shields.io/badge/license-MIT-green)
+
+**A local-first, ATS-aware resume studio and job application workspace.**
 
 CareerLint combines resume editing, document parsing, explainable job alignment, optional generative AI and application management in a responsive web workspace. It runs on your computer without an account, cloud database or paid API. Built with Python, FastAPI and a lightweight custom HTML/CSS/JavaScript interface.
 
