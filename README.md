@@ -14,6 +14,20 @@ CareerLint combines resume editing, document parsing, explainable job alignment,
 
 > Compatibility scores are heuristic estimates, not results from an employer's ATS, predictions of hiring decisions or guarantees of interviews. Missing keywords do not establish that a candidate lacks a skill.
 
+## Live Demo
+
+**[Launch CareerLint AI](https://careerlint-ai.onrender.com)**
+
+Try the resume builder, ATS analyser, 12 professional
+templates and job application tracker directly in your browser.
+
+- No installation required
+- No account required
+- Free to use
+
+> The hosted demo may take longer to load after inactivity.
+> Generative AI is available when running locally.
+
 ## Quick start
 
 Requires Python 3.11+ and internet access for the initial dependency installation. Download the repository or clone it, then open its root folder.
