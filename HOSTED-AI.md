@@ -1,0 +1,11 @@
+# Optional hosted AI and release checks
+
+The public demo remains offline by default. To enable personal Groq API keys, set `CAREERLINT_HOSTED_BYOK=1` on Render. Keep `CAREERLINT_MODE=hosted`, `CAREERLINT_ALLOW_OLLAMA=0`, one worker and `/healthz`. Do not set a shared AI key. The operator can turn hosted AI off by setting the new flag to 0 and redeploying.
+
+Users select Account & AI and supply their own Groq key. The browser retains it in page memory only; it is forwarded by the HTTPS backend to the fixed Groq endpoint and is not written by this handler to the database or logs. The provider's quota/charges apply to the user. The application operator must still protect hosting infrastructure. Use fictional data; privacy filtering and numerical claim checks are heuristic. Shared AI, local Ollama and accounts remain disabled. The fixed model is openai/gpt-oss-20b; check availability with Groq.
+
+Hosted AI has one concurrent inference, 2 attempts/minute and 5/day per observed IP AND per key digest, 4/minute and 100/day globally, a conservative 150,000 estimated byte-based token reservation/day and 12,000/minute globally. Input reservation is at most 6,000, output capped at 800 by the existing provider call. Failures retain quota. The outer hosted guard still applies. Limits reset on restarts and are not provider tokenization guarantees. IP buckets may be shared by reverse proxies. This is an opt-in single-worker demo, not production multi-tenant security. Keys and documents pass through the server and Groq; do not claim browser-only processing. No external provider calls were made during automated tests.
+
+## Live checks
+
+Install Playwright and Chromium if needed, then run `python smoke_live.py`. The smoke script checks the landing page, mobile widths, analysis, editing, focus mode, and export endpoints with synthetic data. It was syntax checked but not run against Render in the release environment. Test actual file import, tracker, GitHub project import, and AI manually. For AI, select your own key, generate a summary using sample data, and check the privacy warning and response. Disconnect after testing. The demo GIF is made from actual screenshots and is a slideshow, not a recording of interactions.

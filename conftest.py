@@ -5,3 +5,4 @@ def isolate_database(tmp_path,monkeypatch):
 
  monkeypatch.setenv('CAREERLINT_MODE','development')
  monkeypatch.delenv('CAREERLINT_PUBLIC',raising=False)
+ monkeypatch.delenv('CAREERLINT_HOSTED_BYOK',raising=False)

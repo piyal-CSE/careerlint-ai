@@ -4,7 +4,7 @@ import time
 from collections import Counter
 from urllib.parse import urlsplit
 from starlette.responses import JSONResponse
-from gateway import mode, env
+from gateway import mode, env, hosted_ai_available
 
 READ = {'/', '/api/templates', '/api/account', '/healthz', '/docs', '/openapi.json', '/redoc', '/docs/oauth2-redirect'}
 WRITE = {'/api/analyse', '/api/parse', '/api/export/pdf', '/api/export/docx', '/api/export/txt', '/api/github'}
@@ -38,9 +38,9 @@ class HostedGuard:
             return await reject(403, 'Unrecognised host.')
         if method in ('GET','HEAD') and (path in READ or (not path.startswith('/api/') and not path.startswith('/api'))):
             return await self.app(scope, receive, send)
-        if method != 'POST' or path not in WRITE:
+        if method != 'POST' or (path not in WRITE and not (path=='/api/ai' and hosted_ai_available())):
             return await reject(403, 'This operation is disabled in the public demo.')
-        if headers.get(b'origin',b'').decode('latin1') not in ('',origin) or headers.get(b'sec-fetch-site') == b'cross-site':
+        if (path=='/api/ai' and headers.get(b'origin',b'').decode('latin1')!=origin) or headers.get(b'origin',b'').decode('latin1') not in ('',origin) or headers.get(b'sec-fetch-site') == b'cross-site':
             return await reject(403, 'Cross-origin request denied.')
         limit = 8_100_000 if path == '/api/parse' else 256_000
         try:
