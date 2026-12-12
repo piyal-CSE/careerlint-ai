@@ -1,5 +1,5 @@
 from fastapi import FastAPI, UploadFile, HTTPException
-from fastapi.responses import StreamingResponse
+from fastapi.responses import StreamingResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from pathlib import Path
@@ -21,7 +21,7 @@ from fastapi import Request
 from fastapi.responses import JSONResponse
 from urllib.parse import urlsplit
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-app=FastAPI(title='CareerLint AI',version='0.1.1',description='Local-first resume editing, estimated job alignment, document export and optional AI. Scores are heuristic, not employer ATS rankings.')
+app=FastAPI(title='CareerLint AI',version='0.1.2',description='Local-first resume editing, estimated job alignment, document export and optional AI. Scores are heuristic, not employer ATS rankings.')
 class Input(BaseModel):
     resume: str
     job: str=''
@@ -128,4 +128,10 @@ def template_list(): return list(TEMPLATES)
 @app.get('/healthz',include_in_schema=False)
 def health(): return {'status':'ok'}
 app.add_middleware(HostedGuard)
+@app.get('/', include_in_schema=False)
+@app.head('/', include_in_schema=False)
+def homepage():
+    name = 'landing.html' if mode() == 'hosted' else 'index.html'
+    return FileResponse(Path(__file__).parent / 'static' / name)
+
 app.mount('/',StaticFiles(directory=Path(__file__).parent/'static',html=True),name='static')

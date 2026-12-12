@@ -1,3 +1,9 @@
+# v0.1.2 — Product homepage
+
+- Added responsive hosted landing page, theme switching, interactive illustrative template previews and metadata.
+- Preserved local workspace and hosted guard.
+- Added homepage regression tests and screenshot capture helper.
+
 # Changelog
 
 ## 0.4.0

@@ -1,4 +1,7 @@
 # CareerLint AI
+
+**A local-first, ATS-aware resume studio and job application workspace.**
+
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Try_CareerLint-2E7D32?style=flat-square)](https://careerlint-ai.onrender.com)
 [![CI](https://github.com/piyal-CSE/careerlint-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/piyal-CSE/careerlint-ai/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -6,9 +9,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-![Version](https://img.shields.io/badge/Version-v0.1.1-blue)
-
-**A local-first, ATS-aware resume studio and job application workspace.**
+![Version](https://img.shields.io/badge/Version-v0.1.2-blue)
 
 CareerLint combines resume editing, document parsing, explainable job alignment, optional generative AI and application management in a responsive web workspace. It runs on your computer without an account, cloud database or paid API. Built with Python, FastAPI and a lightweight custom HTML/CSS/JavaScript interface.
 
@@ -16,17 +17,9 @@ CareerLint combines resume editing, document parsing, explainable job alignment,
 
 ## Live Demo
 
-**[Launch CareerLint AI](https://careerlint-ai.onrender.com)**
+**[Launch CareerLint AI](https://careerlint-ai.onrender.com)** · [Open workspace directly](https://careerlint-ai.onrender.com/index.html#overview)
 
-Try the resume builder, ATS analyser, 12 professional
-templates and job application tracker directly in your browser.
-
-- No installation required
-- No account required
-- Free to use
-
-> The hosted demo may take longer to load after inactivity.
-> Generative AI is available when running locally.
+Try the resume studio, ATS analyser, templates and application tracker without installing anything. The hosted demo may take longer to load after inactivity. Generative AI and accounts are disabled in hosted mode; optional AI is available locally. Use fictional data in the public demo.
 
 ## Quick start
 
@@ -64,6 +57,7 @@ On macOS/Linux use `python3 -m venv .venv` and `.venv/bin/python` instead. The l
 | --- | --- | --- |
 | Demo (default) | No mandatory account or external services | Optional local Ollama or personal Groq key; shared cloud AI disabled |
 | Development | Optional accounts; verification code in terminal unless SMTP configured | Local Ollama; verified account for shared or personal cloud AI |
+| Hosted | Single-worker public demo with HTTPS origin | Disabled |
 | Production (configuration scaffold) | HTTPS, Redis, SMTP, Turnstile and administrator configuration | Verified accounts and server-managed cloud quotas; Ollama disabled |
 
 To switch modes, copy `.env.example` to `.env` and set `CAREERLINT_MODE=development`, or run `python run.py --mode development` using the project's Python environment. The legacy `CAREERLINT_PUBLIC=1` always forces production mode. Do not expose demo/development mode to the internet.
@@ -107,7 +101,7 @@ For live Redis tests, set `TEST_REDIS_URL` to a disposable Redis instance. JavaS
 
 Resumes, job descriptions, tracker entries and versions are stored in browser localStorage, not synced through an account. Export backups before clearing browser data or changing origin. SQLite contains account hashes, sessions, quota counters and usage metadata. Never publish the database, personal documents or `.env`. Scanned PDFs need OCR; complicated layouts can require manual correction. Imported documents reflow into the selected template instead of reproducing original page design. Preview and exported pagination may differ, and PDF font coverage is limited. AI factual checks are heuristic; all outputs require human review. Commercial ATS compatibility, accessibility and public deployment security have not been independently certified.
 
-Read [SECURITY.md](SECURITY.md) before hosting. Production configuration is retained for future development, not a claim of SaaS readiness. See [CHANGELOG.md](CHANGELOG.md) and the [historical release notes](docs/history/) for prior versions. Screenshots are not bundled because the release environment blocked browser navigation; run locally to view the live interface.
+Read [SECURITY.md](SECURITY.md) before hosting. Production configuration is retained for future development, not a claim of SaaS readiness. See [CHANGELOG.md](CHANGELOG.md) and the [historical release notes](docs/history/) for prior versions. Screenshots are not bundled because browser navigation was blocked in the release environment. See [screenshot capture instructions](docs/screenshots/README.md) to generate them using fictional sample data.
 
 ## License
 

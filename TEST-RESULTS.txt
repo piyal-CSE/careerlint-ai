@@ -1,2 +1,4 @@
-.............................s..                                         [100%]
-31 passed, 1 skipped in 2.42s
+...............................s..                                       [100%]
+33 passed, 1 skipped in 2.43s
+
+JavaScript syntax checks passed. Browser navigation blocked; screenshot capture not verified.

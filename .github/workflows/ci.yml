@@ -37,6 +37,7 @@ jobs:
           node --check static/app.js
           node --check static/advanced.js
           node --check static/security.js
+          node --check static/landing.js
   docker-build:
     runs-on: ubuntu-latest
     steps:
