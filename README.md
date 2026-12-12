@@ -21,6 +21,20 @@ CareerLint combines resume editing, document parsing, explainable job alignment,
 
 Try the resume studio, ATS analyser, templates and application tracker without installing anything. The hosted demo may take longer to load after inactivity. Generative AI and accounts are disabled in hosted mode; optional AI is available locally. Use fictional data in the public demo.
 
+## Product Demonstration
+
+Experience CareerLint AI in action - from resume creation and ATS analysis to template selection and job application tracking.
+
+<p align="center">
+  <a href="https://careerlint-ai.onrender.com">
+    <img src="docs/screenshots/demo.gif" alt="CareerLint AI Product Demonstration" width="100%">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://careerlint-ai.onrender.com"><strong>Try CareerLint AI for free →</strong></a>
+</p>
+
 ## Product Showcase
 
 ### Landing Page
