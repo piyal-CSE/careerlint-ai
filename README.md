@@ -1,5 +1,12 @@
 # CareerLint AI
-
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Try_CareerLint-2E7D32?style=flat-square)](https://careerlint-ai.onrender.com)
+[![CI](https://github.com/piyal-CSE/careerlint-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/piyal-CSE/careerlint-ai/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![Version](https://img.shields.io/badge/Version-v0.1.1-blue)
 **A local-first, ATS-aware resume studio and job application workspace.**
 
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB)
