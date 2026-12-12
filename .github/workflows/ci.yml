@@ -38,6 +38,8 @@ jobs:
           node --check static/advanced.js
           node --check static/security.js
           node --check static/landing.js
+          node --check static/ai-apply.js
+          node --test test_ai_apply.cjs
   docker-build:
     runs-on: ubuntu-latest
     steps:

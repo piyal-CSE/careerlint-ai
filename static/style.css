@@ -7,7 +7,9 @@
 /* v0.4 operating-mode status */
 .mode-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 15px;border:1px solid var(--border,#85858555);border-radius:10px;margin:0 0 18px;font-size:13px}.mode-banner strong{text-transform:capitalize}.mode-banner span:last-child{opacity:.75}.mode-dot{width:8px;height:8px;border-radius:50%;background:#72a479;flex:none}
 
-/* Provider controls and navigation polish */
-.provider-actions{margin-top:14px;gap:10px}.provider-status{margin:14px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);overflow-wrap:anywhere;min-height:42px}.asidebottom .homepage-link{display:flex;align-items:center;padding:10px 12px;margin:8px 0;color:var(--muted);text-decoration:none;border-radius:8px;font-size:13px;font-weight:550}.asidebottom .homepage-link:hover{background:var(--soft);color:var(--accent)}.card a:not(.btn){color:var(--accent);text-underline-offset:3px}input[type=range]{accent-color:var(--accent)}@media(max-width:600px){.provider-actions button{flex:1 1 auto}.asidebottom .homepage-link{margin:4px 0;padding:7px 10px}}
+/* Consistent action spacing and sidebar link styling */
+.asidebottom .home-link{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:13px;padding:9px 10px;border-radius:7px;margin-bottom:6px}.asidebottom .home-link:hover{background:var(--soft);color:var(--accent)}.asidebottom .home-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.row{flex-wrap:wrap;gap:10px}.ai-actions{margin-top:10px;margin-bottom:8px}#hostedMessage{margin:14px 0;line-height:1.55;overflow-wrap:anywhere}#hostedKey{margin-bottom:12px}input[type=range]{accent-color:var(--accent)}
 
-.ai-summary-button{margin-left:8px}#rewriteout{margin-top:12px}
+/* AI review and apply */
+.ai-apply-panel{margin-top:14px;padding:16px;border:1px solid var(--line,#9ca99a);border-radius:12px;white-space:normal;overflow-wrap:anywhere}
+.ai-apply-panel h3{margin:0 0 8px}.ai-apply-panel textarea{display:block;width:100%;min-height:95px;resize:vertical;margin:6px 0 14px;font:inherit;line-height:1.5}.ai-apply-panel .ai-original{opacity:.8}.ai-apply-panel .ai-actions{display:flex;flex-wrap:wrap;gap:8px}.ai-apply-panel .ai-apply-status{margin-top:8px}

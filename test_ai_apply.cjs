@@ -1,0 +1,12 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {applySummary,summaryTarget,applySelection,verifyDraft}=require('./static/ai-apply.js');
+const heading=s=>/^(SUMMARY|PROFILE|EXPERIENCE|EDUCATION|SKILLS)$/i.test(s.trim());
+const original='Alex Morgan\nContact\n\nPROFILE\nOld summary\n\nEXPERIENCE\n- Built APIs\n\nSKILLS\nPython';
+test('replace profile, preserving contact and other sections',()=>assert.equal(applySummary(original,'New summary',heading),'Alex Morgan\nContact\n\nPROFILE\nNew summary\n\nEXPERIENCE\n- Built APIs\n\nSKILLS\nPython'));
+test('insert new summary after contact',()=>assert.equal(applySummary('Alex Morgan\nContact\n\nEXPERIENCE\n- Built APIs','New summary',heading),'Alex Morgan\nContact\n\nSUMMARY\nNew summary\n\nEXPERIENCE\n- Built APIs'));
+test('strip duplicate summary heading',()=>assert.match(applySummary(original,'SUMMARY\nNew summary',heading),/PROFILE\nNew summary\n\nEXPERIENCE/));
+test('replace only selected bullet',()=>{const start=original.indexOf('- Built APIs');assert.equal(applySelection(original,start,start+12,'- Developed APIs'),original.replace('- Built APIs','- Developed APIs'));});
+test('reject blank selection and replacement',()=>{assert.throws(()=>applySelection(original,0,0,'New'));assert.throws(()=>applySelection(original,0,4,' '));assert.throws(()=>applySummary(original,'SUMMARY',heading));});
+test('reject ambiguous or unstructured summary placement',()=>{assert.throws(()=>summaryTarget('Alex\nSUMMARY\nOne\nPROFILE\nTwo',heading));assert.throws(()=>summaryTarget('Alex\nContact',heading));});
+test('reject edits made after generation',()=>{assert.throws(()=>verifyDraft(original+' changed',original));assert.doesNotThrow(()=>verifyDraft(original,original));});
