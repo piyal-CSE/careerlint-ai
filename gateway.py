@@ -155,13 +155,35 @@ def fact_flags(out,source):
  nums=lambda x:set(re.findall(r'\b\d+(?:\.\d+)?%?',x)); return ['Unverified number: '+n for n in sorted(nums(out)-nums(source))]
 def event(uid,task,provider,status,tokens=0):
  with db() as c: c.execute('INSERT INTO events(uid,task,provider,status,tokens,created) VALUES(?,?,?,?,?,?)',(uid,task,provider,status,tokens,int(time.time())))
+class ProviderFailure(Exception):
+ def __init__(self, message): self.message=message
+
 def provider_call(base,key,model,prompt,data):
- # Never follow redirects with credentials, never accept user-supplied endpoint URLs.
+ # Never follow redirects with credentials or expose upstream bodies to clients.
  class NoRedirect(urllib.request.HTTPRedirectHandler):
   def redirect_request(self,*args,**kwargs): return None
- req=urllib.request.Request(base.rstrip('/')+'/chat/completions',data=json.dumps({'model':model,'messages':[{'role':'system','content':prompt},{'role':'user','content':json.dumps(data)}],'max_tokens':800,'temperature':0.2}).encode(),headers={'Content-Type':'application/json',**({'Authorization':'Bearer '+key} if key else {})})
- with urllib.request.build_opener(NoRedirect()).open(req,timeout=30) as f: out=json.loads(f.read(1000000))
- return out['choices'][0]['message']['content'],out.get('usage',{}).get('total_tokens',0)
+ groq=base.rstrip('/')=='https://api.groq.com/openai/v1'
+ payload={'model':model,'messages':[{'role':'system','content':prompt},{'role':'user','content':json.dumps(data)}],'temperature':0.2}
+ if groq:
+  payload['max_completion_tokens']=800
+  if model in ('openai/gpt-oss-20b','openai/gpt-oss-120b'):
+   payload.update(reasoning_effort='low',include_reasoning=False,temperature=0.6)
+ else: payload['max_tokens']=800
+ req=urllib.request.Request(base.rstrip('/')+'/chat/completions',data=json.dumps(payload).encode(),headers={'Content-Type':'application/json','Accept':'application/json','User-Agent':'CareerLint/0.1.4',**({'Authorization':'Bearer '+key} if key else {})})
+ try:
+  with urllib.request.build_opener(NoRedirect()).open(req,timeout=30) as f: out=json.loads(f.read(1000000))
+ except urllib.error.HTTPError as e:
+  status=e.code; e.close()
+  message={400:'Request rejected (HTTP 400): check model and request settings.',401:'Authentication failed (HTTP 401): check your API key.',403:'Access denied (HTTP 403): check model permissions and provider access.',404:'Model or endpoint unavailable (HTTP 404).',429:'Provider quota exceeded (HTTP 429): check your provider limits.'}.get(status, f'Provider returned HTTP {status}.')
+  raise ProviderFailure(message) from None
+ except (TimeoutError,urllib.error.URLError): raise ProviderFailure('Provider connection failed or timed out. Check network access and try later.') from None
+ except (ValueError,TypeError): raise ProviderFailure('Provider returned an invalid response.') from None
+ try:
+  choice=out['choices'][0]; content=choice['message'].get('content'); finish=choice.get('finish_reason')
+ except (KeyError,IndexError,TypeError,AttributeError): raise ProviderFailure('Provider returned no completion.') from None
+ if finish=='length': raise ProviderFailure('Model reached its output token limit. Try a shorter resume or job description.')
+ if not isinstance(content,str) or not content.strip(): raise ProviderFailure('Provider returned no visible text. Try a shorter excerpt.')
+ return content,out.get('usage',{}).get('total_tokens',0)
 
 @contextmanager
 def inference_lock(identity):
@@ -214,6 +236,7 @@ def hosted_generate(p, r):
   out,_=provider_call('https://api.groq.com/openai/v1',p.api_key,'openai/gpt-oss-20b',prompt,payload)
   if not isinstance(out,str) or not out.strip(): raise ValueError('Empty response')
   return {'text':out,'flags':fact_flags(out,payload['resume']),'warning':'AI draft, not fact-verified. Review every claim. Personal Groq quota applies.'}
+ except ProviderFailure as e: raise HTTPException(502,e.message+' Reserved request allowance is retained.') from None
  except Exception: raise HTTPException(502,'Groq request failed. Check your key and provider quota; reserved request allowance is retained.') from None
  finally:
   with _hosted_lock: _hosted_active=False
@@ -250,5 +273,6 @@ def generate(p:Generate,r:Request):
   try: reserve(items)
   except HTTPException: event(uid,p.task,p.provider,'blocked'); raise
   try: out,tokens=provider_call(base,key,model,prompt,payload)
+  except ProviderFailure as e: event(uid,p.task,p.provider,'failed',estimate); raise HTTPException(502,e.message+' Reserved quota is retained.') from None
   except Exception: event(uid,p.task,p.provider,'failed',estimate); raise HTTPException(502,'AI provider unavailable. Reserved quota is retained to prevent retry abuse.')
   event(uid,p.task,p.provider,'success',int(tokens or estimate)); flags=fact_flags(out,payload['resume']); return {'text':out,'flags':flags,'warning':'AI draft, not fact-verified. Review every claim; numerical checks do not establish factual accuracy.'}

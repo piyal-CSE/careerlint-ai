@@ -11,3 +11,8 @@ def test_pdf_two_columns():
 
 def test_heading_detection():
  assert is_heading('Professional Experience:'); assert is_heading('Technical Skills'); assert not is_heading('AWS'); assert not is_heading('ACME TECHNOLOGIES')
+
+def test_practice_heading():
+ assert is_heading('RELEVANT PRACTICE')
+ assert is_heading('Coursework & Lab Assignments')
+ assert not is_heading('CSE Undergraduate Coursework - USTC')

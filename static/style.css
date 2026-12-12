@@ -6,3 +6,8 @@
 
 /* v0.4 operating-mode status */
 .mode-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 15px;border:1px solid var(--border,#85858555);border-radius:10px;margin:0 0 18px;font-size:13px}.mode-banner strong{text-transform:capitalize}.mode-banner span:last-child{opacity:.75}.mode-dot{width:8px;height:8px;border-radius:50%;background:#72a479;flex:none}
+
+/* Provider controls and navigation polish */
+.provider-actions{margin-top:14px;gap:10px}.provider-status{margin:14px 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);overflow-wrap:anywhere;min-height:42px}.asidebottom .homepage-link{display:flex;align-items:center;padding:10px 12px;margin:8px 0;color:var(--muted);text-decoration:none;border-radius:8px;font-size:13px;font-weight:550}.asidebottom .homepage-link:hover{background:var(--soft);color:var(--accent)}.card a:not(.btn){color:var(--accent);text-underline-offset:3px}input[type=range]{accent-color:var(--accent)}@media(max-width:600px){.provider-actions button{flex:1 1 auto}.asidebottom .homepage-link{margin:4px 0;padding:7px 10px}}
+
+.ai-summary-button{margin-left:8px}#rewriteout{margin-top:12px}
