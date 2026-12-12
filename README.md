@@ -7,8 +7,6 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Version](https://img.shields.io/badge/Version-v0.1.1-blue)
-![Release](https://img.shields.io/badge/release-v0.4.0-254d39)
-![License](https://img.shields.io/badge/license-MIT-green)
 
 **A local-first, ATS-aware resume studio and job application workspace.**
 
