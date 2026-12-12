@@ -21,6 +21,54 @@ CareerLint combines resume editing, document parsing, explainable job alignment,
 
 Try the resume studio, ATS analyser, templates and application tracker without installing anything. The hosted demo may take longer to load after inactivity. Generative AI and accounts are disabled in hosted mode; optional AI is available locally. Use fictional data in the public demo.
 
+## Product Showcase
+
+### Landing Page
+
+A responsive, modern landing page with light and dark themes.
+
+![CareerLint Landing Page](docs/screenshots/landing.png)
+
+### Application Dashboard
+
+Manage resumes, analyse job requirements and access career tools from a single workspace.
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Resume Studio
+
+Edit resumes with live previews, structured sections, version history and multiple export formats.
+
+![Resume Studio](docs/screenshots/resume-studio.png)
+
+### ATS Analysis
+
+Explainable compatibility estimates, keyword matching, skills-gap identification and document structure checks.
+
+![ATS Analysis](docs/screenshots/ats-analysis.png)
+
+<details>
+<summary>Explore more application screenshots</summary>
+
+### Template Gallery
+
+![Templates](docs/screenshots/templates.png)
+
+### Application Tracker
+
+![Application Tracker](docs/screenshots/application-tracker.png)
+
+### Account and AI Configuration
+
+![AI Settings](docs/screenshots/ai-settings.png)
+
+### Mobile Experience
+
+<img src="docs/screenshots/landing-mobile.png" width="320" alt="Mobile landing page">
+
+</details>
+
+
 ## Quick start
 
 Requires Python 3.11+ and internet access for the initial dependency installation. Download the repository or clone it, then open its root folder.
